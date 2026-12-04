@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4ed">
+  <meta name="description" content="A quiet place for a good quote. Discover, save, and revisit words worth keeping.">
+  <title>Wordwell | Random Quote Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Wordwell home">
+        <span class="wordmark-mark" aria-hidden="true">W</span>
+        <span>wordwell</span>
+      </a>
+      <span class="topbar-note"><span class="status-dot" aria-hidden="true"></span> A small pause for thought</span>
+    </header>
+
+    <main class="layout">
+      <section class="quote-column" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">A thought to carry with you</p>
+          <h1 id="page-title">Words have a way<br>of <span>finding us.</span></h1>
+        </div>
+
+        <article class="quote-card" aria-live="polite" aria-busy="false">
+          <div class="card-topline">
+            <span class="card-label">YOUR DAILY DISCOVERY</span>
+            <span class="card-index" aria-hidden="true">01 / ∞</span>
+          </div>
+          <div class="quote-content" id="quote-content">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="quote-text" id="quote-text">Finding your first quote…</p>
+            <p class="quote-author" id="quote-author">Connecting to the quote library</p>
+          </div>
+          <div class="card-footer">
+            <span class="saved-note" id="saved-note">Quotes are saved as you discover them.</span>
+            <button class="generate-button" id="generate-button" type="button">
+              <span class="button-label">Generate new quote</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+        <p class="quote-error" id="quote-error" role="alert" hidden></p>
+      </section>
+
+      <aside class="history-panel" aria-labelledby="history-title">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">Kept close</p>
+            <h2 id="history-title">Your history<span class="history-count" id="history-count">0</span></h2>
+          </div>
+          <span class="history-symbol" aria-hidden="true">↘</span>
+        </div>
+
+        <div class="history-toolbar">
+          <p class="history-description">A trail of words you’ve found.</p>
+          <div class="history-actions">
+            <button class="text-button" id="refresh-button" type="button">Refresh history</button>
+            <span class="action-divider" aria-hidden="true"></span>
+            <button class="text-button clear-button" id="clear-button" type="button" disabled>Clear history</button>
+          </div>
+        </div>
+
+        <div class="history-list" id="history-list" aria-live="polite" aria-busy="true">
+          <p class="history-message">Gathering your history…</p>
+        </div>
+        <p class="history-error" id="history-error" role="alert" hidden></p>
+        <div class="history-bottomline"><span>Every quote, remembered.</span><span>WORDWELL / 01</span></div>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <span>Take what resonates. Leave the rest.</span>
+      <span>Words for the in-between moments.</span>
+    </footer>
+  </div>
+</body>
+</html>
